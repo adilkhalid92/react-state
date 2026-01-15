@@ -1,35 +1,124 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import "./App.css";
+import MyFirstComonent from "./MyFirstComonent";
+import "bootstrap/dist/css/bootstrap.min.css";
+import { useState } from "react";
+const App = () => {
+  const [form, setForm] = useState({
+    firstName: "",
+    lastName: "",
+    age: "",
+    email: "",
+    message: "",
+  });
 
-function App() {
-  const [count, setCount] = useState(0)
-
+  const handleChange = (e) => {
+    setForm({
+      ...form,
+      [e.target.name]: e.target.value,
+    });
+    console.log("changed");
+  };
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+    <div className="container my-5">
+      <div className="card shadow mx-auto" style={{ maxWidth: "500px" }}>
+        <div className="card-body">
+          <h3 className="card-title mb-4">Contact Form</h3>
 
-export default App
+          <form>
+            <div className="mb-3">
+              <label htmlFor="firstName" className="form-label">
+                First name
+              </label>
+              <input
+                name="firstName"
+                type="text"
+                className="form-control"
+                value={form.firstName}
+                id="firstName"
+                onChange={handleChange}
+                placeholder="Enter first name"
+              />
+            </div>
+
+            <div className="mb-3">
+              <label htmlFor="lastName" className="form-label">
+                Last name
+              </label>
+              <input
+                value={form.lastName}
+                onChange={handleChange}
+                name="lastName"
+                type="text"
+                className="form-control"
+                id="lastName"
+                placeholder="Enter last name"
+              />
+            </div>
+
+
+            <div className="mb-3">
+            <label htmlFor="age" className="form-label">
+              Age
+            </label>
+            <input
+              type="number"
+              name="age"
+              value={form.age}
+              onChange={handleChange}
+              className="form-control"
+              id="age"
+              placeholder="Enter your age"
+            />
+          </div>
+
+
+            <div className="mb-3">
+              <label htmlFor="email" className="form-label">
+                Email
+              </label>
+              <input
+                type="email"
+                name="email"
+                value={form.email}
+                onChange={handleChange}
+                className="form-control"
+                id="email"
+                placeholder="Enter email"
+              />
+            </div>
+
+            <div className="mb-3">
+              <label htmlFor="message" className="form-label">
+                Message
+              </label>
+              <textarea
+                className="form-control"
+                name="message"
+                value={form.messaage}
+                onChange={handleChange}
+                id="message"
+                rows={3}
+                placeholder="Write your message"
+              ></textarea>
+            </div>
+
+            <button type="submit" className="btn btn-primary w-100">
+              Submit
+            </button>
+          </form>
+
+          <div className="mt-4 text-muted">
+            <strong>Preview:</strong>
+            <p>
+              {form.firstName} {form.lastName}
+            </p>
+            <p>{form.email}</p>
+            <p>{form.message}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default App;
