@@ -112,6 +112,7 @@ const App = () => {
             <p>
               {form.firstName} {form.lastName}
             </p>
+            <p>{form.age}</p>
             <p>{form.email}</p>
             <p>{form.message}</p>
           </div>
